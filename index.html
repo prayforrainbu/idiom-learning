@@ -1,14 +1,26 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>成語學習樂園</title>
+<!doctype html><html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>成語學習樂園</title>
 <style>
 :root{--ink:#26384a;--muted:#718397;--blue:#5c9ed2;--pale:#eaf4fb;--green:#6aa994;--line:#e4edf3;--bg:#f5f8fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}header{background:white;border-bottom:1px solid var(--line);padding:15px max(18px,calc((100% - 1080px)/2));font-size:20px;font-weight:800}main{max-width:1080px;margin:26px auto;padding:0 18px 50px}.hero,.panel,.stat{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}.hero{background:linear-gradient(110deg,#eaf4fb,#edf7f2);display:flex;justify-content:space-between;align-items:center}h1{margin:0 0 8px;font-size:30px}h2{font-size:20px;margin:0 0 16px}p{color:var(--muted);line-height:1.7}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{margin:0}.stat small{color:var(--muted)}.stat strong{display:block;font-size:26px;margin-top:5px}.tabs,.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}button,select,input{font:inherit}button{border:0;border-radius:10px;padding:10px 15px;cursor:pointer;font-weight:650}.primary{background:var(--blue);color:white}.soft{background:var(--pale);color:#477ca3}.plain{background:white;border:1px solid var(--line);color:var(--ink)}.active{outline:2px solid #8dbbda}input,select{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:white;min-width:0}input{flex:1;min-width:200px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}.card h3{margin:9px 0 4px;font-size:21px}.muted{color:var(--muted);font-size:13px}.meaning{min-height:48px;line-height:1.65;font-size:14px}.tag{font-size:12px;background:#f0f5f8;padding:4px 8px;border-radius:20px;color:#637d91}.check{accent-color:var(--blue)}.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#f1f7fb;border-radius:12px;padding:13px;margin-top:16px}.hidden{display:none!important}.question{font-size:21px;line-height:1.6;margin:15px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{text-align:left;background:#f4f8fb;border:1px solid var(--line)}.option.correct{background:#e6f5ec;border:1px solid #8bc4a2}.option.wrong{background:#fff0ef;border:1px solid #e3a19b}.result{padding:12px;border-radius:10px;background:#f2f7fa;margin-top:13px;line-height:1.7}footer{text-align:center;color:#9aa8b4;font-size:12px;padding:15px}@media(max-width:720px){.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.cards,.options{grid-template-columns:1fr}
 .stats{grid-template-columns:repeat(2,1fr);gap:7px}.stat{padding:13px}.hero{padding:18px}h1{font-size:24px}}
+
+#feedbackDialog{width:min(540px,calc(100% - 32px));max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:22px;color:var(--ink)}#feedbackDialog::backdrop{background:#26384a66}#feedbackDialog label{display:block;margin:12px 0 5px;font-weight:650}#feedbackDialog input,#feedbackDialog select,#feedbackDialog textarea{width:100%;min-width:0;font:inherit}#feedbackDialog textarea{padding:11px;border:1px solid var(--line);border-radius:10px;resize:vertical}#feedbackDialog .row{margin-top:14px}
+
+/* Step 895: compact statistics and playful learning navigation */
+.stats{gap:8px;margin-bottom:10px}.stats .stat{padding:10px 14px;border-radius:12px;min-width:0}.stats .stat small{font-size:12px;line-height:1.35;display:block}.stats .stat strong{font-size:21px;line-height:1.2;margin-top:3px}
+.tabs.learning-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch;padding:3px 0 6px}
+.learning-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:106px;padding:12px 5px;border:1px solid transparent;border-radius:18px;font-size:17px;font-weight:750;line-height:1.4;white-space:normal;transition:transform .15s,box-shadow .15s}
+.learning-nav button::before{font-size:32px;line-height:1.2;display:block}.learning-nav #libraryTab{background:#dcecfb;color:#285780}.learning-nav #libraryTab::before{content:'📚'}.learning-nav #quizTab{background:#dff0e2;color:#356643}.learning-nav #quizTab::before{content:'✏️'}.learning-nav #mistakeTab{background:#fff0d4;color:#80571c}.learning-nav #mistakeTab::before{content:'⭐'}.learning-nav #personalTab{background:#ede4f7;color:#69478b}.learning-nav #personalTab::before{content:'🎒'}
+.learning-nav button.active{outline:2px solid currentColor;outline-offset:2px;box-shadow:inset 0 -4px 0 #00000012}.learning-nav button:focus-visible{outline:3px solid #26384a;outline-offset:3px}@media(hover:hover){.learning-nav button:hover{transform:translateY(-2px);box-shadow:0 4px 10px #26384a20}}@media(max-width:600px){.tabs.learning-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.learning-nav button{min-height:90px;font-size:15px}.learning-nav button::before{font-size:27px}.stats .stat{padding:8px 10px}.stats .stat strong{font-size:19px}}@media(prefers-reduced-motion:reduce){.learning-nav button{transition:none}.learning-nav button:hover{transform:none}}
+
+.heroActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}.heroAccount{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}.heroAccount strong{font-size:14px}.hero .heroTestNote{font-size:12px;margin:8px 0 0;line-height:1.5}.hero #mockNotice{font-size:12px;margin:4px 0 0}.hero #mockNotice:empty{display:none}.hero>div:first-child{flex:1;min-width:0}@media(max-width:600px){.heroAccount{margin-left:0}.heroActions{gap:8px}.hero>div:last-child{font-size:32px!important}}
+[hidden]{display:none!important}
 </style></head><body><header>📚 成語學習樂園</header><main>
-<section class="hero"><div><h1>每天學一點，累積成語力！</h1><p>搜尋、挑選成語，自由安排學習內容。自選數量不限。</p></div><div style="font-size:48px">🌱</div></section>
+<section class="hero"><div><h1>每天學一點，累積成語力！</h1><p>搜尋、挑選成語，自由安排學習內容。自選數量不限。</p><div class="heroActions"><button type="button" id="heroParentSupport" class="plain" style="background:#fff;border:1px solid #6aa994;color:#315c45;max-width:100%">♡ 家長支持・陪伴成長</button></div></div><div style="font-size:48px">🌱</div></section>
 <section class="stats"><div class="stat"><small>資料庫成語</small><strong id="total">30</strong></div><div class="stat"><small>本次已選</small><strong id="picked">0</strong></div><div class="stat"><small>累積作答題數（本裝置）</small><strong id="answered">0</strong></div><div class="stat"><small>已學成語（本裝置）</small><strong id="learned">0</strong></div></section>
 
 <section class="panel">
-  <div class="tabs">
+  <div class="tabs learning-nav">
     <button class="soft active" id="libraryTab">成語圖書館</button>
     <button class="plain" id="quizTab">成語測驗</button>
     <button class="plain" id="mistakeTab">我的錯題本</button>
@@ -35,7 +47,8 @@
 </div>
 <div style="margin:15px 0;">
   <h3>我的測驗清單</h3>
-<button class="primary" id="startQuiz">開始測驗</button>
+<button class="primary" id="startSelectedQuiz">開始測驗</button>
+  <p class="muted" id="selectedAvailableCount" role="status"></p>
   <div id="selectedIdiomList"
        style="display:flex;flex-wrap:wrap;gap:8px;">
   </div>
@@ -44,7 +57,7 @@
 <div id="cards" class="cards"></div>
 </div>
 
-<div id="quiz" class="hidden"><h2 style="margin-top:18px">成語測驗</h2><p>可測驗本次選取的成語；若沒有選取，系統會從資料庫出題。每題依解釋選出正確成語。</p><div class="row"><select id="quizCount"><option value="10">10 題</option><option value="20">20 題</option><option value="all">全部可用題目</option></select><button class="primary" id="beginQuiz">開始測驗</button></div><div id="quizArea" class="hidden"><div class="muted" id="progress"></div><div class="question" id="question"></div><div class="options" id="options"></div><div class="result hidden" id="feedback"></div><div class="bar"><span id="score"></span><button class="primary" id="next" disabled>下一題</button></div></div></div>
+<div id="quiz" class="hidden"><h2 style="margin-top:18px">成語測驗</h2><p>可測驗本次選取的成語；若沒有選取，系統會從資料庫出題。每題依生活情境選出最適合的成語。</p><div class="row"><select id="quizCount"><option value="10">10 題</option><option value="20">20 題</option><option value="all">全部可用題目</option></select><button class="primary" id="beginQuiz">開始測驗</button></div><div id="quizArea" class="hidden"><div class="muted" id="progress"></div><div class="question" id="question"></div><div class="options" id="options"></div><div class="result hidden" id="feedback"></div><div class="bar"><span id="score"></span><button class="primary" id="next" disabled>下一題</button></div></div></div>
 </section>
 <div id="mistakePage" class="panel hidden">
   <h2>📕 我的錯題本</h2>
@@ -66,8 +79,9 @@
         onclick="openPersonalQuiz()">
   前往測驗
 </button>
+<button class="plain" type="button" onclick="openPersonalLibrary()">搜尋自訂成語</button>
     <button class="soft" id="importPersonal">批次匯入</button>
-    <button class="plain" id="exportPersonal">備份題庫</button>
+    <button class="plain" id="exportPersonal">備份題庫</button><input type="file" id="personalImportFile" accept=".json,application/json" hidden>
   </div>
 
   
@@ -107,11 +121,7 @@
   <h3 id="personalQuestionFormTitle">新增個人題目</h3>
 
   <label for="personalQuestionType">題目類型</label>
-  <select id="personalQuestionType">
-    <option value="situation">情境選擇題</option>
-    <option value="fill">成語填空題</option>
-    <option value="meaning">成語解釋選擇題</option>
-  </select>
+  <select id="personalQuestionType" disabled><option value="situation">情境選擇題</option></select>
 
   <label for="personalQuestionWord">對應成語</label>
   <input id="personalQuestionWord" placeholder="例如：心花怒放">
@@ -192,42 +202,23 @@
     </label>
   </div>
 
-  <h3>二、選擇測驗題型</h3>
-
-  <div class="row">
-    <label>
-      <input type="checkbox"
-             id="combinedTypeSituation"
-             checked>
-      情境選擇題
-    </label>
-
-    <label>
-      <input type="checkbox"
-             id="combinedTypeFill"
-             checked>
-      成語填空題
-    </label>
-
-    <label>
-      <input type="checkbox"
-             id="combinedTypeMeaning"
-             checked>
-      成語解釋選擇題
-    </label>
-  </div>
-
+  <p class="muted">統一使用情境選擇題；舊題型保留但不出題。</p>
   <p id="combinedAvailableCount">
     目前符合條件：0 題
   </p>
 
-  <p class="muted" id="combinedQuizNotice"></p>
+  <p class="muted" id="combinedQuizNotice" role="status"></p>
+  <div class="row"><label for="combinedQuizCount">測驗題數</label><select id="combinedQuizCount"><option value="10">10 題</option><option value="20">20 題</option><option value="all">全部符合題目</option></select><button class="primary" id="beginCombinedQuiz" disabled>開始綜合測驗</button></div>
 
 </section>
 <section class="panel"><h2>學習紀錄（目前儲存在這台裝置）</h2><p id="history">完成測驗後，這裡會顯示最近一次成績。正式雲端版會再加入家庭帳號及跨裝置同步。</p></section>
-</main><footer>成語學習樂園｜互動原型 V1.1・資料為教學示範，後續可持續校訂擴充</footer>
+</main><footer><button type="button" class="plain" id="openFeedback">📮 意見信箱</button><p>成語學習樂園｜學習版・資料為教學示範，後續可持續校訂擴充</p><button type="button" class="plain" id="openParentSupport">家長支持專區</button><button type="button" id="backup875Open">學習資料備份與還原</button><dialog id="backup875Dialog"><h2>學習資料備份與還原</h2><p>僅備份目前模式的學習資料，不包含登入憑證。還原會取代目前資料，不合併；請先備份。請妥善保存檔案，不要公開分享。</p><button id="backup875Export">下載學習備份 JSON</button><button id="backup875Import">還原學習備份 JSON</button><input type="file" id="backup875File" accept=".json,application/json" hidden><button id="backup875Close">關閉</button><p id="backup875Status" role="status"></p></dialog></footer>
+<dialog id="feedbackDialog" aria-labelledby="feedbackTitle"><h2 id="feedbackTitle">📮 意見信箱</h2><p>歡迎提供建議！請勿填寫姓名、電話、地址、學校或其他個人資料。每分鐘最多提交3筆。</p><p class="muted">意見僅儲存在此瀏覽器，尚未傳送給管理者。</p>
+<form id="feedbackForm" novalidate><label for="feedbackCategory">回饋類別（必填）</label><select id="feedbackCategory" required><option value="">請選擇類別</option><option>成語解釋錯誤</option><option>測驗題目或答案錯誤</option><option>網站功能異常</option><option>新功能建議</option><option>其他意見</option></select><label for="feedbackReference">相關成語或題目編號（選填）</label><input id="feedbackReference" maxlength="80"><label for="feedbackMessage">意見內容（必填）</label><textarea id="feedbackMessage" rows="5" maxlength="1000" required></textarea><p class="muted" id="feedbackCount">0 / 1000 字</p><p id="feedbackStatus" role="status" aria-live="polite"></p><div class="row"><button type="submit" class="primary">儲存意見</button><button type="button" class="plain" id="closeFeedback">關閉</button></div></form></dialog>
 <script>
 let idioms=[{"word": "一馬當先", "zhuyin": "ㄧ ㄇㄚˇ ㄉㄤ ㄒㄧㄢ", "meaning": "形容領先或帶頭。", "example": "他一馬當先，帶領隊伍抵達終點。", "level": "初級"}, {"word": "七嘴八舌", "zhuyin": "ㄑㄧ ㄗㄨㄟˇ ㄅㄚ ㄕㄜˊ", "meaning": "形容許多人同時說話，議論紛紛。", "example": "大家七嘴八舌地討論班級活動。", "level": "初級"}, {"word": "手忙腳亂", "zhuyin": "ㄕㄡˇ ㄇㄤˊ ㄐㄧㄠˇ ㄌㄨㄢˋ", "meaning": "形容做事慌張，沒有條理。", "example": "上台前才發現忘了帶講稿，他頓時手忙腳亂。", "level": "初級"}, {"word": "心花怒放", "zhuyin": "ㄒㄧㄣ ㄏㄨㄚ ㄋㄨˋ ㄈㄤˋ", "meaning": "形容心情非常愉快。", "example": "收到好消息，她高興得心花怒放。", "level": "初級"}, {"word": "四腳朝天", "zhuyin": "ㄙˋ ㄐㄧㄠˇ ㄔㄠˊ ㄊㄧㄢ", "meaning": "形容仰面跌倒的樣子。", "example": "地板太滑，他一不小心摔個四腳朝天。", "level": "初級"}, {"word": "七手八腳", "zhuyin": "ㄑㄧ ㄕㄡˇ ㄅㄚ ㄐㄧㄠˇ", "meaning": "形容許多人一起動手。", "example": "大家七手八腳地把教室布置完成。", "level": "初級"}, {"word": "七上八下", "zhuyin": "ㄑㄧ ㄕㄤˋ ㄅㄚ ㄒㄧㄚˋ", "meaning": "形容心情忐忑不安。", "example": "公布成績前，他心裡七上八下。", "level": "初級"}, {"word": "大吃一驚", "zhuyin": "ㄉㄚˋ ㄔ ㄧ ㄐㄧㄥ", "meaning": "形容受到很大的驚嚇或意外。", "example": "看到突然出現的生日蛋糕，她大吃一驚。", "level": "初級"}, {"word": "迫不及待", "zhuyin": "ㄆㄛˋ ㄅㄨˋ ㄐㄧˊ ㄉㄞˋ", "meaning": "急切得不能再等待。", "example": "新書一到，他就迫不及待地讀起來。", "level": "初級"}, {"word": "專心致志", "zhuyin": "ㄓㄨㄢ ㄒㄧㄣ ㄓˋ ㄓˋ", "meaning": "形容一心一意，集中精神。", "example": "她專心致志地完成拼圖。", "level": "初級"}, {"word": "霧裡看花", "zhuyin": "ㄨˋ ㄌㄧˇ ㄎㄢˋ ㄏㄨㄚ", "meaning": "比喻看事情不清楚、不真切。", "example": "沒有看清楚說明，整件事像霧裡看花。", "level": "中級"}, {"word": "忙中有錯", "zhuyin": "ㄇㄤˊ ㄓㄨㄥ ㄧㄡˇ ㄘㄨㄛˋ", "meaning": "因忙碌而容易發生錯誤。", "example": "他趕著出門，忙中有錯，忘了帶鑰匙。", "level": "中級"}, {"word": "歪打正著", "zhuyin": "ㄨㄞ ㄉㄚˇ ㄓㄥˋ ㄓㄠˊ", "meaning": "原本方法不對，卻意外得到好結果。", "example": "他本想找鉛筆，卻歪打正著找到遺失的橡皮擦。", "level": "中級"}, {"word": "翩翩起舞", "zhuyin": "ㄆㄧㄢ ㄆㄧㄢ ㄑㄧˇ ㄨˇ", "meaning": "形容輕快地跳起舞來。", "example": "蝴蝶在花叢間翩翩起舞。", "level": "中級"}, {"word": "胸有成竹", "zhuyin": "ㄒㄩㄥ ㄧㄡˇ ㄔㄥˊ ㄓㄨˊ", "meaning": "比喻做事之前已有完整的想法或把握。", "example": "她準備充分，回答問題時胸有成竹。", "level": "中級"}, {"word": "畫蛇添足", "zhuyin": "ㄏㄨㄚˋ ㄕㄜˊ ㄊㄧㄢ ㄗㄨˊ", "meaning": "比喻做了多餘的事，反而不恰當。", "example": "文章已經很完整，再加一段反而畫蛇添足。", "level": "中級"}, {"word": "守株待兔", "zhuyin": "ㄕㄡˇ ㄓㄨ ㄉㄞˋ ㄊㄨˋ", "meaning": "比喻不主動努力，只想靠僥倖獲得成功。", "example": "想靠運氣考高分，無異於守株待兔。", "level": "中級"}, {"word": "亡羊補牢", "zhuyin": "ㄨㄤˊ ㄧㄤˊ ㄅㄨˇ ㄌㄠˊ", "meaning": "出了問題後及時補救，還不算晚。", "example": "發現計算錯誤後立刻訂正，也算亡羊補牢。", "level": "中級"}, {"word": "刻舟求劍", "zhuyin": "ㄎㄜˋ ㄓㄡ ㄑㄧㄡˊ ㄐㄧㄢˋ", "meaning": "比喻拘泥成法，不懂得依情況變通。", "example": "環境已經改變，還照舊方法處理，簡直刻舟求劍。", "level": "高級"}, {"word": "杯弓蛇影", "zhuyin": "ㄅㄟ ㄍㄨㄥ ㄕㄜˊ ㄧㄥˇ", "meaning": "比喻因疑神疑鬼而自相驚擾。", "example": "弄清楚只是窗簾的影子後，他才知道自己杯弓蛇影。", "level": "高級"}, {"word": "滄海一粟", "zhuyin": "ㄘㄤ ㄏㄞˇ ㄧ ㄙㄨˋ", "meaning": "比喻非常渺小。", "example": "個人的力量放在浩瀚世界中，猶如滄海一粟。", "level": "高級"}, {"word": "水到渠成", "zhuyin": "ㄕㄨㄟˇ ㄉㄠˋ ㄑㄩˊ ㄔㄥˊ", "meaning": "條件成熟，事情自然成功。", "example": "只要持續練習，成果自然水到渠成。", "level": "中級"}, {"word": "一目了然", "zhuyin": "ㄧ ㄇㄨˋ ㄌㄧㄠˇ ㄖㄢˊ", "meaning": "一看就很清楚明白。", "example": "圖表整理得很清楚，數據一目了然。", "level": "中級"}, {"word": "舉一反三", "zhuyin": "ㄐㄩˇ ㄧ ㄈㄢˇ ㄙㄢ", "meaning": "從一件事類推，理解其他相關事物。", "example": "學會解題方法後，他能舉一反三。", "level": "中級"}, {"word": "不可思議", "zhuyin": "ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ", "meaning": "難以想像或理解。", "example": "這座橋在短時間內完工，真是不可思議。", "level": "初級"}, {"word": "半途而廢", "zhuyin": "ㄅㄢˋ ㄊㄨˊ ㄦˊ ㄈㄟˋ", "meaning": "事情未完成就中途停止。", "example": "學習樂器要持之以恆，不可半途而廢。", "level": "初級"}, {"word": "津津有味", "zhuyin": "ㄐㄧㄣ ㄐㄧㄣ ㄧㄡˇ ㄨㄟˋ", "meaning": "形容興味濃厚。", "example": "他看著有趣的故事，讀得津津有味。", "level": "初級"}, {"word": "同心協力", "zhuyin": "ㄊㄨㄥˊ ㄒㄧㄣ ㄒㄧㄝˊ ㄌㄧˋ", "meaning": "大家一條心，共同努力。", "example": "全班同心協力，完成了園遊會布置。", "level": "初級"}, {"word": "自相矛盾", "zhuyin": "ㄗˋ ㄒㄧㄤ ㄇㄠˊ ㄉㄨㄣˋ", "meaning": "言語或行為前後抵觸。", "example": "他一下說有空，一下又說沒時間，說法自相矛盾。", "level": "高級"}, {"word": "雪中送炭", "zhuyin": "ㄒㄩㄝˇ ㄓㄨㄥ ㄙㄨㄥˋ ㄊㄢˋ", "meaning": "在別人急需時給予幫助。", "example": "我忘了帶雨傘，同學借我一把，真是雪中送炭。", "level": "中級"}];
+
+
 let selected=new Set(),viewed=new Set(JSON.parse(localStorage.getItem('idiomViewed')||'[]')),answered=Number(localStorage.getItem('idiomAnswered')||0),quizList=[],qi=0,score=0,wrong=[];
 
 
@@ -318,6 +309,7 @@ async function loadQuizQuestions(){
     );
 
     updateCombinedQuizCounts();
+    render();
 
     console.log("已載入審核通過的測驗題目：" + quizQuestions.length + "題");
   } catch (error) {
@@ -417,6 +409,10 @@ function renderSelectedIdioms(){
 
 }
 function openPersonalQuiz(){
+  tab('combined');
+  updateCombinedQuizCounts();
+}
+function openPersonalLibrary(){
 
   $('questionSource').value = 'personal';
 
@@ -515,6 +511,8 @@ function render(){
   $('chosen').textContent = selected.size;
 
   renderSelectedIdioms();
+  const available = getCombinedQuestionPool(source !== 'personal', source !== 'official').filter(q=>selected.has(q.word)).length;
+  $('selectedAvailableCount').textContent = '目前已選成語可用題數：' + available + ' 題';
 
   if(!q && source !== 'personal'){
     const p = document.createElement('p');
@@ -684,12 +682,12 @@ function tab(which){
   $('mistakePage').classList.toggle('hidden',which!=='mistake');
   $('personalPage').classList.toggle('hidden',which!=='personal');
 
-  $('combinedQuizPanel').classList.add('hidden');
+  $('combinedQuizPanel').classList.toggle('hidden',which!=='combined');
 
   $('libraryTab').className=which==='library'?'soft active':'plain';
   $('quizTab').className=which==='quiz'?'soft active':'plain';
   $('mistakeTab').className=which==='mistake'?'soft active':'plain';
-  $('personalTab').className=which==='personal'?'soft active':'plain';
+  $('personalTab').className=(which==='personal'||which==='combined')?'soft active':'plain';
 
   if(which === 'library'){
     render();
@@ -793,7 +791,7 @@ function isValidCombinedQuestion(q){
     q.word.trim() !== '' &&
     typeof q.question === 'string' &&
     q.question.trim() !== '' &&
-    ['situation','fill','meaning'].includes(q.type) &&
+    q.type === 'situation' &&
     typeof q.answer === 'string' &&
     Array.isArray(q.options) &&
     q.options.length === 4 &&
@@ -805,7 +803,7 @@ function isValidCombinedQuestion(q){
     new Set(q.options.map(
       option => option.trim()
     )).size === 4 &&
-    q.options.includes(q.answer)
+    q.options.includes(q.answer) && q.answer === q.word
   );
 }
 function getCombinedQuestionPool(
@@ -847,51 +845,13 @@ function getCombinedQuestionPool(
 
   return pool;
 }  
-function filterCombinedQuestions(
-  pool,
-  selectedTypes = [
-    'situation',
-    'fill',
-    'meaning'
-  ]
-){
-  return pool.filter(q =>
-    selectedTypes.includes(q.type)
-  );
-}  
-function getCombinedQuizSettings(){
-  const selectedTypes = [];
-
-  if($('combinedTypeSituation').checked){
-    selectedTypes.push('situation');
-  }
-
-  if($('combinedTypeFill').checked){
-    selectedTypes.push('fill');
-  }
-
-  if($('combinedTypeMeaning').checked){
-    selectedTypes.push('meaning');
-  }
-
-  return {
-    includeOfficial:
-      $('combinedSourceOfficial').checked,
-
-    includePersonal:
-      $('combinedSourcePersonal').checked,
-
-    selectedTypes
-  };
-}
+function filterCombinedQuestions(pool){return pool.filter(q=>q.type==='situation');}
+function getCombinedQuizSettings(){return {includeOfficial:$('combinedSourceOfficial').checked,includePersonal:$('combinedSourcePersonal').checked};}
 function updateCombinedQuizCounts(){
 
   const requiredIds = [
     'combinedSourceOfficial',
     'combinedSourcePersonal',
-    'combinedTypeSituation',
-    'combinedTypeFill',
-    'combinedTypeMeaning',
     'combinedOfficialCount',
     'combinedPersonalCount',
     'combinedAvailableCount',
@@ -922,8 +882,7 @@ function updateCombinedQuizCounts(){
   );
 
   const filtered = filterCombinedQuestions(
-    pool,
-    settings.selectedTypes
+    pool
   );
 
   $('combinedAvailableCount').textContent =
@@ -936,10 +895,6 @@ function updateCombinedQuizCounts(){
 
     notice = '請至少選擇一種題庫來源。';
 
-  }else if(settings.selectedTypes.length === 0){
-
-    notice = '請至少選擇一種測驗題型。';
-
   }else if(filtered.length === 0){
 
     notice = '目前沒有符合條件的測驗題目。';
@@ -947,16 +902,14 @@ function updateCombinedQuizCounts(){
   }
 
   $('combinedQuizNotice').textContent = notice;
+  $('beginCombinedQuiz').disabled = filtered.length === 0;
 
 } 
 function initCombinedQuizSettings(){
 
   const controlIds = [
     'combinedSourceOfficial',
-    'combinedSourcePersonal',
-    'combinedTypeSituation',
-    'combinedTypeFill',
-    'combinedTypeMeaning'
+    'combinedSourcePersonal'
   ];
 
   controlIds.forEach(id => {
@@ -966,9 +919,24 @@ function initCombinedQuizSettings(){
     );
   });
 
+  $('beginCombinedQuiz').addEventListener('click', startCombinedQuiz);
   updateCombinedQuizCounts();
 
-}  
+}
+function startCombinedQuiz(){
+  const settings = getCombinedQuizSettings();
+  const pool = filterCombinedQuestions(getCombinedQuestionPool(settings.includeOfficial, settings.includePersonal));
+  const value = $('combinedQuizCount').value;
+  const count = value === 'all' ? pool.length : Math.min(Number(value), pool.length);
+  if (!Number.isInteger(count) || count < 1) { updateCombinedQuizCounts(); return; }
+  const nextQuizList = buildBalancedQuiz(pool, count);
+  if (!nextQuizList.length) return;
+  quizList = nextQuizList;
+  qi = 0; score = 0; wrong = []; 
+  tab('quiz');
+  $('quizArea').classList.remove('hidden');
+  showQuestion();
+}
 function renderPersonalQuestions(){
 
   updateCombinedQuizCounts();
@@ -998,7 +966,7 @@ function renderPersonalQuestions(){
 
     const tag = document.createElement('span');
     tag.className = 'tag';
-    tag.textContent = typeNames[x.type] || x.type;
+    tag.textContent = (typeNames[x.type] || x.type) + (x.type !== 'situation' ? '（保留，不出題）' : '');
 
     const title = document.createElement('h3');
     title.textContent = x.word;
@@ -1032,6 +1000,7 @@ function renderPersonalQuestions(){
     editBtn.textContent = '編輯';
 
     editBtn.onclick = ()=>{
+      if(x.type !== 'situation'){alert('舊題型保留，不可直接改寫；請新增情境題。');return;}
       $('personalIdiomForm').classList.add('hidden');
       editingPersonalWord = null;
 
@@ -1236,7 +1205,7 @@ card.append(tag, title, zhuyin, meaning, example, actions);
 
 $('savePersonalQuestion').onclick=()=>{
 
-  const type = $('personalQuestionType').value;
+  const type = 'situation';
   const word = $('personalQuestionWord').value.trim();
   const question = $('personalQuestionText').value.trim();
 
@@ -1267,6 +1236,7 @@ $('savePersonalQuestion').onclick=()=>{
 
   const answerIndex = ['A','B','C','D'].indexOf(answerKey);
   const answer = options[answerIndex];
+  if(answer !== word){alert('正確答案必須與對應成語一致。');return;}
 
   
 
@@ -1412,7 +1382,7 @@ alert(
 
 
 
-$('startQuiz').onclick=()=>{
+function startSelectedQuiz(){
 
   const sourceMode =
     $('questionSource').value;
@@ -1452,14 +1422,13 @@ $('startQuiz').onclick=()=>{
 
   }
 
-  tab('quiz');
-
   begin(arr,sourceMode);
+}
+$('startQuiz').onclick = startSelectedQuiz;
+$('startSelectedQuiz').onclick = startSelectedQuiz;
 
-};
 
-
-$('beginQuiz').onclick=()=>begin(selected.size?idioms.filter(x=>selected.has(x.word)):idioms);
+$('beginQuiz').onclick=()=>begin(selected.size?getQuizIdioms().filter(x=>selected.has(x.word)):getQuizIdioms(), selected.size ? $('questionSource').value : 'all');
 function removeMistake(word){
   if(!confirm(`確定要將「${word}」從錯題本移除嗎？`)){
     return;
@@ -1712,45 +1681,6 @@ function begin(pool,sourceMode = 'all'){
     sourceMode !== 'official'
   ).filter(q=>selectedWords.has(q.word));
 
-const existingWords = new Set(
-  source.map(q=>q.word)
-);
-
-pool.forEach(idiom=>{
-
-  const canAutoGenerate =
-    sourceMode === 'all' ||
-    (
-      sourceMode === 'official' &&
-      idioms.some(x=>x.word === idiom.word)
-    ) ||
-    (
-      sourceMode === 'personal' &&
-      personalIdioms.some(
-        x=>x.word === idiom.word
-      )
-    );
-
-  if(
-    !existingWords.has(idiom.word) &&
-    canAutoGenerate
-  ){
-
-    const autoQuestion =
-      createAutoQuizQuestion(idiom);
-
-    if(autoQuestion){
-
-      source.push(autoQuestion);
-
-      existingWords.add(idiom.word);
-
-    }
-
-  }
-
-});
-
   let n = $('quizCount').value === 'all'
     ? source.length
     : Number($('quizCount').value);
@@ -1769,8 +1699,10 @@ if(nextQuizList.length === 0){
 }
 
 quizList = nextQuizList;
+  tab('quiz');
 
   qi = 0;
+  
   score = 0;
   wrong = [];
   $('quizArea').classList.remove('hidden');
@@ -1778,7 +1710,7 @@ quizList = nextQuizList;
 }
 function showQuestion(){let x=quizList[qi];$('progress').textContent=`第 ${qi+1} / ${quizList.length} 題`;
 $('question').textContent = x.question || `「${x.meaning}」最適合哪個成語？`;
-$('feedback').classList.add('hidden');$('next').disabled=true;$('score').textContent=`目前答對：${score} 題`;
+$('feedback').classList.add('hidden');$('next').classList.remove('hidden');$('next').disabled=true;$('score').textContent=`目前答對：${score} 題`;
 let opts = Array.isArray(x.options)
   ? shuffleQuizItems(x.options)
   : [x, ...idioms.filter(a =>
@@ -1807,6 +1739,7 @@ if(ok){
   masteredIdioms.add(quizList[qi].word);
   localStorage.setItem('idiomMastered', JSON.stringify([...masteredIdioms]));
   document.getElementById('learned').textContent = masteredIdioms.size;
+
   render();
 }
 else{btn.classList.add('wrong');buttons.find(b=>b.textContent===correct)?.classList.add('correct');
@@ -1839,7 +1772,7 @@ $('feedback').textContent =
     ? ' 解析：' + explanation
     : ''
   );$('feedback').classList.remove('hidden');$('next').disabled=false;$('score').textContent=`目前答對：${score} 題`}
-$('next').onclick=()=>{if(qi<quizList.length-1){qi++;showQuestion()}else{let pct=Math.round(score/quizList.length*100);$('question').textContent=`測驗完成！答對 ${score} / ${quizList.length} 題，正確率 ${pct}%。`;$('options').innerHTML='';$('feedback').textContent=wrong.length?'需要複習：'+[...new Set(wrong)].join('、'):'太棒了！本次沒有答錯。';$('feedback').classList.remove('hidden');$('progress').textContent='本次測驗結果';$('next').disabled=true;$('history').textContent=`最近一次測驗：${new Date().toLocaleString('zh-TW')}；${score} / ${quizList.length} 題，正確率 ${pct}%；錯題：${[...new Set(wrong)].join('、')||'無'}。`;localStorage.setItem('idiomLastResult',$('history').textContent)}};
+$('next').onclick=()=>{if(qi<quizList.length-1){qi++;showQuestion()}else{let pct=Math.round(score/quizList.length*100);$('question').textContent=`測驗完成！答對 ${score} / ${quizList.length} 題，正確率 ${pct}%。`;$('options').innerHTML='';$('feedback').textContent=wrong.length?'需要複習：'+[...new Set(wrong)].join('、'):'太棒了！本次沒有答錯。';$('feedback').classList.remove('hidden');$('progress').textContent='本次測驗結果';$('next').disabled=true;$('next').classList.add('hidden');$('history').textContent=`最近一次測驗：${new Date().toLocaleString('zh-TW')}；${score} / ${quizList.length} 題，正確率 ${pct}%；錯題：${[...new Set(wrong)].join('、')||'無'}。`;localStorage.setItem('idiomLastResult',$('history').textContent);}};
 render();if(localStorage.getItem('idiomLastResult'))$('history').textContent=localStorage.getItem('idiomLastResult');
 
 async function loadMoeIdioms(){
@@ -1910,4 +1843,111 @@ async function loadMoeIdioms(){
 
 loadMoeIdioms();
 
+
+function planPersonalImport(data, existingIdioms, existingQuestions){
+  if(!data || !Array.isArray(data.idioms) || !Array.isArray(data.questions)) throw Error('格式錯誤：需要 idioms 與 questions 陣列');
+  if(data.idioms.length+data.questions.length>5000) throw Error('單次最多匯入5000筆');
+  const str=v=>typeof v==='string' && v.trim()!=='';
+  const idioms=[...existingIdioms], questions=[...existingQuestions];
+  const key=q=>JSON.stringify([q.type,q.word.trim(),q.question.trim()]);
+  const words=new Set(idioms.map(x=>x.word.trim())), keys=new Set(questions.map(key));
+  const ids=new Set(questions.map(x=>x.id)); let next=Date.now(), skipped=0, legacySkipped=0;
+  for(const x of data.idioms){
+    if(!x || !['word','zhuyin','meaning','example'].every(k=>str(x[k])) || !['初級','中級','高級'].includes(x.level)) throw Error('個人成語格式錯誤');
+    const v={word:x.word.trim(),zhuyin:x.zhuyin.trim(),meaning:x.meaning.trim(),example:x.example.trim(),level:x.level};
+    if(words.has(v.word)){skipped++;continue;} words.add(v.word);idioms.push(v);
+  }
+  for(const x of data.questions){
+    if(x && ['fill','meaning'].includes(x.type)){legacySkipped++;continue;}
+    if(!isValidCombinedQuestion(x) || !str(x.explanation)) throw Error('個人題目格式錯誤');
+    const v={type:x.type,word:x.word.trim(),question:x.question.trim(),options:x.options.map(s=>s.trim()),answer:x.answer.trim(),explanation:x.explanation.trim()};
+    if(keys.has(key(v))){skipped++;continue;} keys.add(key(v));
+    while(ids.has(next))next++; v.id=next++;ids.add(v.id);questions.push(v);
+  }
+  return {idioms,questions,skipped,legacySkipped,added:idioms.length-existingIdioms.length+questions.length-existingQuestions.length};
+}
+$('exportPersonal').onclick=()=>{
+  const blob=new Blob([JSON.stringify({version:1,idioms:personalIdioms,questions:personalQuestions},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download='idiom_personal_backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('importPersonal').onclick=()=>$('personalImportFile').click();
+$('personalImportFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  try{
+    if(file.size>5*1024*1024)throw Error('檔案超過5 MB');
+    const plan=planPersonalImport(JSON.parse(await file.text()),personalIdioms,personalQuestions);
+    if(!plan.added){alert('沒有新增資料；略過 '+plan.skipped+' 筆重複資料；略過 '+plan.legacySkipped+' 筆舊題型。');return;}
+    if(!confirm('新增 '+plan.added+' 筆，略過 '+plan.skipped+' 筆重複資料及 '+plan.legacySkipped+' 筆舊題型？既有資料不覆蓋。'))return;
+    const oi=personalIdioms,oq=personalQuestions;personalIdioms=plan.idioms;personalQuestions=plan.questions;
+    if(!savePersonalData()){personalIdioms=oi;personalQuestions=oq;return;}
+    render();renderPersonalIdioms();renderPersonalQuestions();updateCombinedQuizCounts();alert('匯入成功：新增 '+plan.added+' 筆，略過 '+plan.skipped+' 筆重複資料及 '+plan.legacySkipped+' 筆舊題型。');
+  }catch(err){alert('匯入失敗：'+(err instanceof SyntaxError ? 'JSON 檔案格式不正確或內容不完整，請檢查檔案。' : err.message));}
+};
+
+</script><script>
+(() => {
+ const el=id=>document.getElementById(id), dialog=el('feedbackDialog'), form=el('feedbackForm'), message=el('feedbackMessage'), status=el('feedbackStatus');
+ const key='idiomFeedbackEntries';
+ const normalize=v=>String(v??'').normalize('NFKC').trim().replace(/\s+/g,' ');
+ el('openFeedback').addEventListener('click',()=>{status.textContent='';dialog.showModal();});
+ el('closeFeedback').addEventListener('click',()=>dialog.close());
+ message.addEventListener('input',()=>{el('feedbackCount').textContent=message.value.length+' / 1000 字';});
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const category=el('feedbackCategory').value, reference=el('feedbackReference').value.trim(), content=message.value.trim();
+  if(!Array.from(el('feedbackCategory').options).some(o=>o.value===category&&category!=='')){status.textContent='請選擇回饋類別。';return;}
+  if(!content||content.length>1000||reference.length>80){status.textContent='請填寫有效的意見內容（1～1000 字），相關成語或題號最多80字。';return;}
+  try{
+   const entries=JSON.parse(localStorage.getItem(key)||'[]');
+   if(!Array.isArray(entries))throw Error('invalid storage');
+   if(entries.length>=100){status.textContent='本機意見已達100筆上限，請聯絡管理者。';return;}
+   if(entries.some(x=>x&&x.category===category&&normalize(x.reference)===normalize(reference)&&normalize(x.content)===normalize(content))){status.textContent='相同意見已儲存，請勿重複送出。';return;}
+   const now=Date.now();
+   const recent=entries.filter(x=>x&&Number.isFinite(Date.parse(x.createdAt))&&Date.parse(x.createdAt)>now-60000);
+   if(recent.length>=3){status.textContent='一分鐘最多提交3筆意見，請稍後再試。';return;}
+   entries.push({id:crypto.randomUUID(),category,reference,content,createdAt:new Date(now).toISOString(),status:'待處理',schemaVersion:2,updatedAt:null});
+   localStorage.setItem(key,JSON.stringify(entries));
+   form.reset();el('feedbackCount').textContent='0 / 1000 字';status.textContent='意見已儲存在本機，尚未傳送給管理者。';
+  }catch(e){status.textContent='無法儲存意見，請檢查瀏覽器儲存設定後再試。';}
+ });
+})();
+</script><style>
+#parentSupportDialog{width:min(680px,calc(100% - 24px));max-height:85vh;overflow:auto;border:1px solid #dce7e1;border-radius:20px;padding:0;color:var(--ink);background:#fff;box-sizing:border-box;box-shadow:0 16px 48px #26384a22}
+#parentSupportDialog::backdrop{background:#26384a66}
+#parentSupportDialog .ps-top{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-bottom:1px solid #e4edf3}
+#parentSupportDialog .ps-top h2{margin:0;font-size:18px}#closeParentSupport{flex-shrink:0;min-height:44px;background:#edf4f0;color:#315c45}
+#parentSupportDialog .ps-body{padding:24px}#parentSupportDialog .ps-intro{text-align:center;margin-bottom:22px}#parentSupportDialog .ps-intro h3{font-size:24px;color:#315c45;margin:0 0 8px}#parentSupportDialog p{color:#526578;margin:8px 0 14px;line-height:1.75}#parentSupportDialog h3{margin:0 0 10px;font-size:17px}
+#parentSupportDialog .ps-card{background:#f3f8f5;border:1px solid #dce7e1;border-radius:14px;padding:18px;margin:18px 0}#parentSupportDialog .ps-record{border:1px solid #e4edf3;border-radius:12px;padding:16px;text-align:center;background:#fafcfd}#parentSupportDialog .ps-note{font-size:13px}#parentSupportDialog .ps-footer{text-align:center;border-top:1px solid #e4edf3;padding-top:14px;margin-top:20px}
+@media(max-width:520px){#parentSupportDialog .ps-body{padding:16px}#parentSupportDialog .ps-top{padding:10px 16px}#parentSupportDialog .ps-intro h3{font-size:21px}#parentSupportDialog .ps-card{padding:12px}}
+</style><dialog id="parentSupportDialog" aria-labelledby="parentSupportTitle"><div class="ps-top"><h2 id="parentSupportTitle">家長支持專區</h2><button type="button" id="closeParentSupport" autofocus aria-label="關閉家長支持專區">關閉 ×</button></div><div class="ps-body"><section class="ps-card"><h3>意見與建議</h3><p>歡迎提供題目勘誤、使用心得及功能建議。目前意見僅儲存在此瀏覽器，尚未傳送給管理者。</p><button type="button" class="plain" id="psFeedback">開啟意見信箱</button></section><section class="ps-card"><h3>自願支持專區</h3><p>支持完全自願，不影響任何學習權益。</p><button type="button" disabled>支持服務（尚未開放）</button><p class="ps-note">本區僅供成年家長參考，目前不提供付款或收款功能。</p></section></div></dialog><script>
+(() => { const dialog=document.getElementById('parentSupportDialog'); const open=document.getElementById('openParentSupport'); let opener=open; for(const trigger of [open,document.getElementById('heroParentSupport')]) trigger.addEventListener('click',()=>{opener=trigger;dialog.showModal();}); document.getElementById('closeParentSupport').addEventListener('click',()=>dialog.close()); dialog.addEventListener('close',()=>{if(!document.getElementById('feedbackDialog').open)opener.focus();}); document.getElementById('psFeedback').addEventListener('click',()=>{dialog.close();document.getElementById('openFeedback').click();}); })();
+</script><script>
+const fields=['idiomViewed','idiomAnswered','idiomPersonalData','idiomMistakes','idiomMastered','idiomLastResult'];
+const scope='guest';
+const defaults=[[],0,{idioms:[],questions:[]},[],[],''];
+const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const str=x=>typeof x==='string'&&x.trim().length>0&&x.length<=10000;
+function validate(d){
+ if(!obj(d)||Object.keys(d).length!==6||!fields.every(k=>Object.hasOwn(d,k)))throw Error('學習資料欄位不完整');
+ for(const k of [fields[0],fields[3],fields[4]])if(!Array.isArray(d[k])||d[k].length>10000||!d[k].every(str)||new Set(d[k]).size!==d[k].length)throw Error('成語紀錄格式錯誤');
+ if(!Number.isSafeInteger(d.idiomAnswered)||d.idiomAnswered<0||typeof d.idiomLastResult!=='string'||d.idiomLastResult.length>100000)throw Error('作答或成績格式錯誤');
+ const p=d.idiomPersonalData;if(!obj(p)||Object.keys(p).length!==2||!Array.isArray(p.idioms)||!Array.isArray(p.questions)||p.idioms.length+p.questions.length>5000)throw Error('個人題庫格式錯誤');
+ const words=new Set(),ids=new Set();
+ for(const x of p.idioms){if(!obj(x)||!['word','zhuyin','meaning','example'].every(k=>str(x[k]))||!['初級','中級','高級'].includes(x.level)||words.has(x.word))throw Error('個人成語格式或重複錯誤');words.add(x.word);}
+ for(const q of p.questions){if(!obj(q)||!Number.isSafeInteger(q.id)||ids.has(q.id)||!['situation','fill','meaning'].includes(q.type)||!str(q.word)||!str(q.question)||!str(q.answer)||!Array.isArray(q.options)||q.options.length!==4||!q.options.every(str)||new Set(q.options.map(x=>x.trim())).size!==4||!q.options.includes(q.answer)||(q.explanation!==undefined&&!str(q.explanation)))throw Error('個人題目格式或重複錯誤');ids.add(q.id);}
+ return d;
+}
+const keys=fields.map(k=>k);
+function read(){return validate(Object.fromEntries(fields.map((k,i)=>{const raw=localStorage.getItem(keys[i]);return [k,raw===null?defaults[i]:i===5?raw:JSON.parse(raw)];})));}
+function active(){return true;}
+function encode(d){return JSON.stringify(d);}
+function restore(d){validate(d);if(!active())throw Error('登入狀態已改變');const old=keys.map(k=>localStorage.getItem(k));try{fields.forEach((k,i)=>localStorage.setItem(keys[i],i===5?d[k]:JSON.stringify(d[k])));}catch(e){let failed=false;keys.forEach((k,i)=>{try{if(old[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,old[i]);}catch(e){failed=true;}});throw Error(failed?'儲存及回復失敗，請保留原備份':'儲存失敗，已回復原資料');}}
+(()=>{
+const el=id=>document.getElementById(id),status=el('backup875Status');
+el('backup875Open').onclick=()=>{status.textContent='目前模式：'+scope;el('backup875Dialog').showModal();};
+el('backup875Close').onclick=()=>el('backup875Dialog').close();
+el('backup875Export').onclick=()=>{try{if(!active())throw Error('登入狀態已改變');const data=read();const blob=new Blob([JSON.stringify({format:'idiom-learning-backup',version:1,scope,data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='idiom_learning_'+scope+'_backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='已提出備份下載，請確認檔案存在。';}catch(e){status.textContent=e.message;}};
+el('backup875Import').onclick=()=>el('backup875File').click();
+el('backup875File').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>2000000)throw Error('檔案超過2MB');const b=JSON.parse(await f.text());if(!obj(b)||b.format!=='idiom-learning-backup'||b.version!==1||b.scope!==scope)throw Error('備份版本或帳號不符');const d=validate(b.data);if(!active())throw Error('登入狀態已改變');if(encode(read())===encode(d)){status.textContent='資料完全相同，未重複匯入。';return;}if(!confirm('還原將取代目前模式的六項學習資料，不會合併。請先下載目前備份。確定還原？')){status.textContent='已取消，資料未變更。';return;}restore(d);alert('還原完成，將重新載入頁面。');location.reload();}catch(e){status.textContent='無法還原：'+e.message;}};
+})();
 </script></body></html>
